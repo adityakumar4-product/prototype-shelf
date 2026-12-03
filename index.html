@@ -229,6 +229,17 @@ const PROTOTYPES = [
     updated: "14 Oct 2026"
   },
   {
+    slug: "experiment-review-jas",
+    title: "Experiment Review: Jul - Sep 2026",
+    snippet: "Truecaller one-tap +8.27 pp onboarding · Saved Cart +0.93% conversion · Checkout 2.0 +3.2% conversion · ~₹73 L realised",
+    description: "Three experiments that won, what moved, what they are worth annualised (₹40-62 Cr), and what's next for each.",
+    file: "prototypes/experiment-review-jas.html",
+    kind: "report",
+    frame: "wide",
+    tags: ["Experiment report", "JAS", "Truecaller", "Saved Cart", "Checkout 2.0"],
+    updated: "3 Dec 2026"
+  },
+  {
     slug: "weekly-update-23-nov",
     title: "Conversion POD: Week of 23 Nov",
     snippet: "19 must-haves: 10 delivered, 4 in dev, 5 in design or assessment · 21 items in Sprint 3 · 10 experiments",
@@ -651,7 +662,7 @@ const PIPELINE = [
   const vFile = document.getElementById('vFile');
   const vNew = document.getElementById('vNew');
 
-  const FILTERS = ['All', 'App', 'Web', 'Admin', 'Pipeline', 'Roadmap', 'Weekly Updates'];
+  const FILTERS = ['All', 'App', 'Web', 'Admin', 'Pipeline', 'Roadmap', 'Weekly Updates', 'Experiment Reports'];
   let activeFilter = 'All';
 
   /* ---------- shelf ---------- */
@@ -671,8 +682,8 @@ const PIPELINE = [
       document.getElementById('prototype-growth-roadmap')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       return;
     }
-    if (b.dataset.filter === 'Weekly Updates') {
-      activeFilter = 'Weekly Updates';
+    if (b.dataset.filter === 'Weekly Updates' || b.dataset.filter === 'Experiment Reports') {
+      activeFilter = b.dataset.filter;
       q.value = '';
       filters.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
       render();
@@ -703,11 +714,14 @@ const PIPELINE = [
     const term = q.value.trim().toLowerCase();
     const isRoadmap = p.slug === 'growth-roadmap';
     const isWeekly = p.kind === 'weekly';
+    const isReport = p.kind === 'report';
     const inFilter = activeFilter === 'Roadmap'
       ? isRoadmap
       : activeFilter === 'Weekly Updates'
         ? isWeekly
-        : !isRoadmap && !isWeekly && (activeFilter === 'All' || p.platform === activeFilter);
+        : activeFilter === 'Experiment Reports'
+          ? isReport
+          : !isRoadmap && !isWeekly && !isReport && (activeFilter === 'All' || p.platform === activeFilter);
     const prototype = p.prototypeSlug && PROTOTYPES.find(item => item.slug === p.prototypeSlug);
     const inText = !term || [p.title, p.description, p.snippet, p.platform, ...(p.tags || []), ...(prototype ? [prototype.title, prototype.snippet, prototype.description] : [])].join(' ').toLowerCase().includes(term);
     return inFilter && inText;

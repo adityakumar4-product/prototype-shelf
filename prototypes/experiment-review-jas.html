@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment Review | Jul - Sep 2026</title>
+<style>
+  :root{
+    --bg:#F3F0E8; --card:#FAF8F4; --ink:#161B2E; --body:#3F4351; --mute:#6B6E78;
+    --line:#E3DED2; --blue:#2447BD; --blue-soft:#E1E7FA; --head:#E4E1DA;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Inter", "Helvetica Neue", Arial, sans-serif; color:var(--body); background:var(--bg); font-size:15px; line-height:1.45}
+  .rail{position:fixed; inset:0 auto 0 0; width:12px; background:var(--blue)}
+  .page{max-width:1180px; margin:0 auto; padding:40px 48px 72px 60px}
+
+  h1, h2, h3, .big{font-family:"Space Grotesk", "Helvetica Neue", Arial, sans-serif; color:var(--ink)}
+  .eyebrow{color:var(--blue); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin:0 0 10px}
+  h1{font-size:52px; line-height:1.08; font-weight:700; letter-spacing:-.01em; margin:0 0 18px}
+  h2{font-size:32px; line-height:1.15; font-weight:700; margin:0 0 10px}
+  h3{font-size:18px; font-weight:700; margin:0 0 6px}
+  .lead{font-size:18px; margin:0 0 22px}
+  .note{color:var(--mute); font-size:13.5px; margin:16px 0 0}
+
+  .cover{padding:24px 0 40px; border-bottom:1px solid var(--line)}
+  .cover img{width:84px; height:auto; display:block; margin-bottom:40px}
+  nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px}
+  nav a{font-size:12.5px; color:var(--ink); text-decoration:none; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 13px}
+  nav a:hover{border-color:var(--blue); color:var(--blue)}
+
+  section{padding:56px 0 8px; scroll-margin-top:12px}
+  .grid{display:grid; gap:20px}
+  .g3{grid-template-columns:repeat(3, 1fr)}
+  .g2{grid-template-columns:repeat(2, 1fr)}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 26px}
+  .card .big{display:block; color:var(--blue); font-size:46px; line-height:1.05; font-weight:700; margin:4px 0 8px}
+  .card .big.sm{font-size:40px}
+  .card strong{display:block; color:var(--ink); font-size:15px}
+  .card p{margin:4px 0 0}
+  .card h3 + p{margin-top:0}
+
+  .split{display:grid; grid-template-columns:1fr auto; gap:36px; align-items:start}
+  figure{margin:0; text-align:left}
+  figure img{display:block; width:240px; height:auto; border-radius:14px}
+  figcaption{font-size:14px; margin-top:8px}
+  .shots{display:flex; gap:22px}
+
+  .flow{display:grid; grid-template-columns:80px 1fr; gap:14px 16px; align-items:center; margin:8px 0 14px}
+  .flow b{color:var(--mute); font-size:16px}
+  .steps{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+  .step{background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 16px; color:var(--ink); font-weight:500}
+  .step.done{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .step.hl{background:var(--blue); color:#fff; border-color:var(--blue)}
+  .arrow{color:#A39E91; font-size:20px}
+
+  ul.facts{margin:0; padding-left:20px; font-size:17px; color:var(--ink)}
+  ul.facts li{margin:6px 0}
+
+  table{width:100%; border-collapse:collapse; background:var(--card); font-size:15.5px}
+  th, td{border:1px solid #C9C5BB; padding:10px 14px; text-align:left; vertical-align:top; color:var(--ink)}
+  th{background:var(--head); font-weight:700}
+  tr.win td{background:var(--blue-soft)}
+  tr.total td{background:#ECE7DA; font-weight:600}
+
+  .tradeoff{display:flex; gap:28px; align-items:center}
+  .tradeoff .big{color:var(--ink); font-size:46px; font-weight:700; white-space:nowrap}
+
+  .badge{display:inline-block; background:var(--blue-soft); color:#1E3A9E; font-size:13px; font-weight:600; border-radius:999px; padding:4px 12px; margin-bottom:10px}
+  .card ul{margin:6px 0 0; padding-left:20px}
+  .card li{margin:3px 0}
+  .priority{font-size:18px; margin-top:22px}
+
+  @media (max-width:960px){
+    .page{padding:28px 20px 56px 32px}
+    h1{font-size:38px}
+    h2{font-size:26px}
+    .g3, .g2{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .shots{flex-wrap:wrap}
+    .tradeoff{flex-direction:column; align-items:flex-start; gap:6px}
+    .table-wrap{overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+<div class="rail"></div>
+<div class="page">
+
+  <header class="cover">
+    <img src="assets/experiment-review-jas/logo.png" alt="PW" />
+    <p class="eyebrow">Experiment review · Jul - Sep 2026</p>
+    <h1>Three experiments that won,<br />and what they are worth</h1>
+    <p class="lead">Truecaller one-tap on M-Web, Saved Cart and Checkout 2.0: what we changed, what moved, and what's next.</p>
+    <nav>
+      <a href="#bottom-line">Bottom line</a>
+      <a href="#truecaller">1. Truecaller one-tap</a>
+      <a href="#saved-cart">2. Saved Cart</a>
+      <a href="#checkout">3. Checkout 2.0</a>
+      <a href="#value">Value at scale</a>
+      <a href="#next">What's next</a>
+    </nav>
+  </header>
+
+  <!-- Bottom line -->
+  <section id="bottom-line">
+    <p class="eyebrow">The bottom line</p>
+    <h2>Three changes, each a significant win on its primary metric</h2>
+    <p class="lead">Together they realised ~₹73 L inside the test windows alone.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Truecaller one-tap · M-Web</h3><span class="big">+8.27 pp</span><p>onboarding success, 80.3% → 88.5%<br />p &lt; 0.0001 · live at 100%</p></div>
+      <div class="card"><h3>Saved Cart</h3><span class="big">+0.93%</span><p>online conversion, 18.87% → 19.05%<br />96% confidence · live at 100%</p></div>
+      <div class="card"><h3>Checkout 2.0</h3><span class="big">+3.2%</span><p>purchase conversion, 6.03% → 6.22%<br />p = 0.021 · live at 100%</p></div>
+    </div>
+  </section>
+
+  <!-- 1. Truecaller -->
+  <section id="truecaller">
+    <div class="split">
+      <div>
+        <p class="eyebrow">1 · Truecaller one-tap on M-Web · 18 Aug - 15 Sep</p>
+        <h2>We let users verify with one tap instead of an OTP</h2>
+        <div class="flow">
+          <b>Before</b>
+          <div class="steps"><span class="step">Type mobile number</span><span class="arrow">→</span><span class="step">Wait for SMS OTP</span><span class="arrow">→</span><span class="step">Type the OTP</span><span class="arrow">→</span><span class="step done">Onboarded</span></div>
+          <b>After</b>
+          <div class="steps"><span class="step hl">Tap “Continue” with Truecaller</span><span class="arrow">→</span><span class="step done">Onboarded</span></div>
+        </div>
+        <p>Manual OTP route stays available via “Use another mobile number”.</p>
+        <div class="grid g3" style="margin-top:22px">
+          <div class="card"><span class="big sm">3.3 L</span><p>users exposed, 50 / 50 split</p></div>
+          <div class="card"><span class="big sm">26%</span><p>of Target users chose one-tap</p></div>
+          <div class="card"><span class="big sm">99.8%</span><p>of one-tap attempts succeeded</p></div>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/experiment-review-jas/truecaller-sheet.jpg" alt="Truecaller verification sheet on pw.live" />
+        <figcaption>Truecaller sheet on pw.live</figcaption>
+      </figure>
+    </div>
+
+    <div style="margin-top:48px">
+      <p class="eyebrow">1 · Truecaller one-tap · results</p>
+      <h2>Onboarding success up 8 points; revenue up 17%</h2>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card"><span class="big">+8.27 pp</span><strong>Onboarding success</strong><p>80.26% → 88.53% · p &lt; 0.0001</p></div>
+        <div class="card"><span class="big">+17.5%</span><strong>Purchase conversion</strong><p>1.13% → 1.33% · buyers +17.6%</p></div>
+        <div class="card"><span class="big">+₹19.5 L</span><strong>Revenue in four weeks</strong><p>₹1.13 Cr → ₹1.33 Cr · AOV flat</p></div>
+      </div>
+      <div class="grid g2" style="margin-top:20px">
+        <div class="card"><h3>Where the gain comes from</h3><p>62% from users switching to one-tap and almost never dropping out; 38% from the standard OTP path also completing better.</p></div>
+        <div class="card"><h3>Every metric agrees</h3><p>Signup success +11.6 pp, login success +7.6 pp, conversion +0.20 pp, all significant at p &lt; 0.0001.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Saved Cart -->
+  <section id="saved-cart">
+    <div class="split">
+      <div>
+        <p class="eyebrow">2 · Saved Cart · 24 Jul - 13 Sep</p>
+        <h2>We bring back the batches users left behind</h2>
+        <p class="lead">A “Complete your purchase” widget on the home screen and a bottom sheet put previously viewed batches one tap away, with Buy Now and Explore paths.</p>
+        <ul class="facts">
+          <li>~4.3 L users per arm; pre-test groups balanced</li>
+          <li>75% of test users saw the widget; 35% clicked it</li>
+          <li>Explore drove 2,866 purchases vs 170 via Buy Now</li>
+          <li>~870 of 2,942 Saved Cart buyers (~29%) were purely incremental</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="assets/experiment-review-jas/saved-cart-widget.jpg" alt="Complete Your Purchase widget on the home screen" />
+          <figcaption>Home widget</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/experiment-review-jas/saved-cart-sheet.jpg" alt="Complete your purchase bottom sheet" />
+          <figcaption>Bottom sheet</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div style="margin-top:48px">
+      <p class="eyebrow">2 · Saved Cart · results</p>
+      <h2>Online conversion up ~1%, and it held through day 30</h2>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card"><span class="big">+0.93%</span><strong>Online conversion, day 7</strong><p>18.87% → 19.05% · 96% confidence</p></div>
+        <div class="card"><span class="big">+1.02%</span><strong>Online conversion, day 30</strong><p>23.17% → 23.41% · 99% confidence</p></div>
+        <div class="card"><span class="big">+862</span><strong>Incremental online buyers</strong><p>D7 · AOV broadly stable (−0.7%)</p></div>
+      </div>
+      <div class="grid g3" style="margin-top:20px">
+        <div class="card"><h3>Consistent, not a spike</h3><p>Test beat Control by more than 1% on 48% of days; lost by more than 1% on only 21%.</p></div>
+        <div class="card"><h3>Not counselling-driven</h3><p>Call rates, talk time and conversion of called users were identical across arms.</p></div>
+        <div class="card"><h3>Already live</h3><p>Rolled out to 100% on 11 Sep; ~₹40 L realised by day 30.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Checkout 2.0 -->
+  <section id="checkout">
+    <div class="split">
+      <div>
+        <p class="eyebrow">3 · Checkout 2.0 · 10 Jul - 26 Sep</p>
+        <h2>We rebuilt the journey from batch page to payment</h2>
+        <p class="lead">Plans chosen on the batch page, stacked plan cards instead of a comparison matrix, and a new Checkout cart. Four arms, ~1.7 L users each.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:40%">Arm</th><th>What it tested</th></tr></thead>
+            <tbody>
+              <tr><td>Control</td><td>Existing flow: plan matrix, Order summary cart</td></tr>
+              <tr class="win"><td>New Checkout</td><td>Full redesign · the winner</td></tr>
+              <tr><td>+ FBT sheet</td><td>Redesign with the add-on sheet open by default</td></tr>
+              <tr><td>+ Old plan page</td><td>Redesign but keeping the plan matrix</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/experiment-review-jas/checkout-batch-page.jpg" alt="Batch page with Buy Now button" />
+        <figcaption>Batch page with Buy Now</figcaption>
+      </figure>
+    </div>
+
+    <div style="margin-top:48px">
+      <p class="eyebrow">3 · Checkout 2.0 · results</p>
+      <h2>More buyers got through, with one trade-off on plan mix</h2>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card"><span class="big">+3.2%</span><strong>Purchase conversion</strong><p>6.03% → 6.22% (+0.19 pp) · p = 0.021</p></div>
+        <div class="card"><span class="big">+₹13.6 L</span><strong>Revenue in the test</strong><p>All from more buyers; AOV flat</p></div>
+        <div class="card"><span class="big">~270 / 330</span><strong>Extra buyers from NEET</strong></div>
+      </div>
+      <div class="card tradeoff" style="margin-top:20px">
+        <span class="big">−1%</span>
+        <div><strong>Trade-off: higher-plan uptake</strong><p>Slightly fewer buyers chose Infinity or Infinity Pro. The new plan page pre-selects Batch; a plan-page redesign should win this back.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value at scale -->
+  <section id="value">
+    <p class="eyebrow">Value at scale</p>
+    <h2>Annualised, the three changes are worth ₹40-62 Cr</h2>
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <thead><tr><th>Experiment</th><th>Realised in test</th><th>Headline / year</th><th>Conservative / year</th><th>What the gap is</th></tr></thead>
+        <tbody>
+          <tr><td>Truecaller one-tap</td><td>+₹19.5 L</td><td>₹22.95 Cr</td><td>₹17.4 Cr</td><td>₹5.6 Cr is user growth</td></tr>
+          <tr><td>Saved Cart</td><td>~₹40 L</td><td>₹18.4 Cr</td><td>₹12.9-14.7 Cr</td><td>20-30% delayed-purchase haircut</td></tr>
+          <tr><td>Checkout 2.0</td><td>+₹13.6 L</td><td>₹20.7 Cr</td><td>₹10.1 Cr</td><td>₹10.6 Cr is user growth</td></tr>
+          <tr class="total"><td>Total</td><td>~₹73 L</td><td>~₹62 Cr</td><td>~₹40-42 Cr</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Planning estimates from each readout, not measured results. Each applies the test's lift to a 2025/26 baseline using its own method, and the three sit on overlapping funnels, so the total is indicative rather than strictly additive. Checkout's lift is close to the significance threshold; its true value could be materially lower.</p>
+  </section>
+
+  <!-- What's next -->
+  <section id="next">
+    <p class="eyebrow">Where we are and what's next</p>
+    <h2>All three are live at 100%; next we grow the wins</h2>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><span class="badge">Live at 100%</span><h3>Truecaller one-tap on M-Web</h3><ul><li>Fix signup and rollout event tracking</li><li>Target the 15% still failing on the OTP path</li></ul></div>
+      <div class="card"><span class="badge">Live at 100%</span><h3>Checkout 2.0</h3><ul><li>Redesign plan page to restore upgrades</li><li>Bring FBT offers to price parity</li><li>Monitor School Boards conversion</li></ul></div>
+      <div class="card"><span class="badge">Live at 100%</span><h3>Saved Cart</h3><ul><li>Fix Buy Now: under 1% of clicks reach the cart</li><li>Track long-run cannibalisation</li></ul></div>
+    </div>
+    <p class="priority">Priority next: the plan-page and FBT fixes, which win back the basket value Checkout gave up.</p>
+  </section>
+
+</div>
+</body>
+</html>
