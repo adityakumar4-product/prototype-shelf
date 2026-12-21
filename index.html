@@ -152,11 +152,23 @@ const PROTOTYPES = [
     updated: "2 Oct 2026"
   },
   {
+    slug: "jfm-roadmap-2027",
+    title: "Conversion – Revenue POD: JFM 2027 Roadmap",
+    snippet: "25 items across 5 themes · ₹60–80 Cr expected annual impact · 6 VD-critical · 7 below the cut line",
+    description: "What the pod plans to ship in Jan–Mar 2027 across Activation, Onboarding, Conversion, Experience and Excellence, with sized opportunity per item.",
+    file: "prototypes/jfm-roadmap-2027.html",
+    kind: "roadmap",
+    frame: "wide",
+    tags: ["Roadmap", "JFM", "2027"],
+    updated: "21 Dec 2026"
+  },
+  {
     slug: "growth-roadmap",
     title: "PW Growth Roadmap",
     snippet: "102 growth ideas across Uninstall, Activation, Conversion, ARPU and Retention",
     description: "Consolidated growth-loop framework, master idea list with RICE, theme roadmaps, and detailed item explanations.",
     file: "prototypes/growth-roadmap.html",
+    kind: "roadmap",
     platform: "App",
     frame: "wide",
     tags: ["Roadmap", "Growth", "RICE"],
@@ -701,7 +713,7 @@ const PIPELINE = [
       q.value = '';
       filters.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
       render();
-      document.getElementById('prototype-growth-roadmap')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       return;
     }
     if (b.dataset.filter === 'Weekly Updates' || b.dataset.filter === 'Experiment Reports') {
@@ -734,7 +746,7 @@ const PIPELINE = [
 
   function matches(p) {
     const term = q.value.trim().toLowerCase();
-    const isRoadmap = p.slug === 'growth-roadmap';
+    const isRoadmap = p.kind === 'roadmap';
     const isWeekly = p.kind === 'weekly';
     const isReport = p.kind === 'report';
     const inFilter = activeFilter === 'Roadmap'
